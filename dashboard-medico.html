@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CUIDAR+ | MÉDICO</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+    --gradient-main: linear-gradient(135deg, #2563eb, #06b6d4);
+    --accent-blue: #3b82f6;
+    --light-blue: #e0f2fe;
+    --bg-gray: #f1f5f9;
+    --text-dark: #1e293b;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: var(--bg-gray);
+    color: var(--text-dark);
+    padding-bottom: 80px;
+}
+
+/* HEADER */
+.header {
+    background: var(--gradient-main);
+    color: white;
+    padding: 40px 20px 30px;
+    border-radius: 0 0 30px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+}
+
+.header-title {
+    display: flex;
+    gap: 10px;
+    font-weight: bold;
+}
+
+/* CONTAINER */
+.container {
+    padding: 20px;
+}
+
+/* CARDS */
+.card {
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+}
+
+/* ATENDIMENTOS */
+.atendimento-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+}
+
+.atendimento-item:hover {
+    color: var(--accent-blue);
+}
+
+/* PACIENTE */
+.paciente-header {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.paciente-header img {
+    width: 60px;
+    border-radius: 30px;
+}
+
+.paciente-menu {
+    list-style: none;
+    padding: 0;
+}
+
+.paciente-menu li {
+    font-size: 0.85rem;
+    margin-bottom: 5px;
+}
+
+/* BOTÕES */
+.btn-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.btn {
+    padding: 12px;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background: var(--gradient-main);
+    color: white;
+}
+
+.btn-secondary {
+    background: var(--light-blue);
+    color: var(--accent-blue);
+}
+
+/* GRÁFICO */
+.stats-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chart-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 8px solid var(--accent-blue);
+    border-top-color: #eee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.chart-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    height: 60px;
+}
+
+.bar {
+    width: 12px;
+    background: #cbd5f5;
+    border-radius: 4px;
+    transition: 0.3s;
+}
+
+.bar.active {
+    background: var(--accent-blue);
+    transform: scaleY(1.2);
+}
+
+/* FOOTER */
+.footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 15px 0;
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.08);
+}
+
+.footer-item {
+    text-align: center;
+    font-size: 0.7rem;
+    color: #999;
+    text-decoration: none;
+}
+
+.footer-item.active {
+    color: var(--accent-blue);
+}
+
+.footer-item i {
+    font-size: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <div class="header-title">
+        <i class="fas fa-caduceus"></i> ACOMPANHAMENTO MÉDICO
+    </div>
+    <i class="fas fa-circle-plus"></i>
+</div>
+
+<div class="container">
+
+    <!-- BOAS VINDAS -->
+    <div class="card">
+        <h2>Dr. <span id="nome-medico">Usuário</span> 👋</h2>
+        <p>Painel de Atendimentos</p>
+
+        <div class="atendimento-item">
+            <span>09:15 - Sr. Carlos</span>
+            <i class="fas fa-chevron-right"></i>
+        </div>
+
+        <div class="atendimento-item">
+            <span>10:00 - Sra. Ana</span>
+            <i class="fas fa-chevron-right"></i>
+        </div>
+    </div>
+
+    <!-- PACIENTE -->
+    <div class="card">
+        <div class="paciente-header">
+            <img src="images.jpg">
+            <div>
+                <strong>Sr. Carlos</strong>
+                <ul class="paciente-menu">
+                    <li>📄 Prontuário</li>
+                    <li>🧪 Exames</li>
+                    <li>📈 Evolução</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="btn-group">
+            <a href="#" class="btn btn-primary">Consulta</a>
+            <a href="#" class="btn btn-secondary">Histórico</a>
+        </div>
+    </div>
+
+    <!-- GRÁFICO -->
+    <div class="card stats-container">
+        <div class="chart-circle">
+            <i class="fas fa-heartbeat"></i>
+        </div>
+
+        <div class="chart-bars" id="grafico"></div>
+    </div>
+
+</div>
+
+<!-- MENU -->
+<div class="footer">
+    <a class="footer-item active"><i class="fas fa-home"></i><br>Painel</a>
+    <a class="footer-item"><i class="fas fa-users"></i><br>Pacientes</a>
+    <a class="footer-item"><i class="fas fa-calendar"></i><br>Agenda</a>
+    <a class="footer-item"><i class="fas fa-cog"></i><br>Config</a>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Nome dinâmico
+    const usuario = localStorage.getItem("usuario") || "Médico";
+    document.getElementById("nome-medico").innerText = usuario;
+
+    // Gráfico fake
+    const grafico = document.getElementById("grafico");
+
+    for (let i = 0; i < 7; i++) {
+        const bar = document.createElement("div");
+        bar.className = "bar";
+        bar.style.height = (Math.random() * 60 + 20) + "px";
+        grafico.appendChild(bar);
+    }
+
+    setInterval(() => {
+        const bars = document.querySelectorAll(".bar");
+        bars.forEach(b => b.classList.remove("active"));
+
+        const random = Math.floor(Math.random() * bars.length);
+        bars[random].classList.add("active");
+    }, 2000);
+
+});
+</script>
+
+</body>
+</html>

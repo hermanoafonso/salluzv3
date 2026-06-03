@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuidador | Salluz</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #f5f7fb;
+}
+
+/* HEADER */
+.header {
+    background: linear-gradient(135deg, #ff914d, #ff5e62);
+    color: white;
+    padding: 20px;
+    border-bottom-left-radius: 25px;
+    border-bottom-right-radius: 25px;
+}
+
+.header h2 {
+    margin: 0;
+}
+
+.header p {
+    margin: 5px 0 0;
+}
+
+/* CONTAINER */
+.container {
+    padding: 20px;
+}
+
+/* CARDS */
+.card {
+    background: white;
+    border-radius: 15px;
+    padding: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+/* PACIENTES */
+.paciente {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.paciente img {
+    width: 60px;
+    border-radius: 30%;
+}
+
+/* GRID STATUS */
+.status-grid {
+    display: flex;
+    gap: 10px;
+}
+
+.status {
+    flex: 1;
+    text-align: center;
+    padding: 15px;
+    border-radius: 12px;
+    color: white;
+}
+
+.bpm { background: #ff6b6b; }
+.ox { background: #4dabf7; }
+
+/* BOTÕES */
+.btn {
+    display: block;
+    text-align: center;
+    padding: 10px;
+    border-radius: 10px;
+    margin-top: 10px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.btn1 { background: #ff914d; color: white; }
+.btn2 { background: #4dabf7; color: white; }
+
+/* MENU INFERIOR */
+.footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 10px;
+    border-top: 1px solid #ddd;
+}
+
+.footer i {
+    font-size: 20px;
+    color: #888;
+}
+
+.footer i.active {
+    color: #ff914d;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h2>Olá, <span id="nome"></span> 👋</h2>
+    <p>Seus pacientes de hoje</p>
+</div>
+
+<div class="container">
+
+    <!-- PACIENTE -->
+    <div class="card paciente">
+        <div>
+            <strong>Sr. Carlos</strong><br>
+            <small>08:00 - Medicação</small>
+        </div>
+        <img src="images.jpg">
+    </div>
+
+    <!-- STATUS -->
+    <div class="status-grid">
+        <div class="status bpm">
+            <h3 id="bpm">--</h3>
+            <small>BPM</small>
+        </div>
+
+        <div class="status ox">
+            <h3 id="ox">--</h3>
+            <small>Oxigenação</small>
+        </div>
+    </div>
+
+    <!-- AÇÕES -->
+    <div class="card">
+        <strong>Ações rápidas</strong>
+        <a href="#" class="btn btn1">Registrar Atividade</a>
+        <a href="#" class="btn btn2">Agendar Visita</a>
+    </div>
+
+    <!-- LOCALIZAÇÃO -->
+    <div class="card">
+        <strong>Localização</strong>
+        <p>Rua das Flores, 123</p>
+    </div>
+
+</div>
+
+<!-- MENU -->
+<div class="footer">
+    <i class="fas fa-home active"></i>
+    <i class="fas fa-user"></i>
+    <i class="fas fa-calendar"></i>
+    <i class="fas fa-gear"></i>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const usuario = localStorage.getItem("usuario");
+    const tipo = localStorage.getItem("tipo");
+
+    if (!usuario || tipo !== "cuidador") {
+        window.location.href = "login.html";
+        return;
+    }
+
+    document.getElementById("nome").innerText = usuario;
+
+    function atualizar() {
+        document.getElementById("bpm").innerText = Math.floor(Math.random() * 10) + 70;
+        document.getElementById("ox").innerText = Math.floor(Math.random() * 3) + 97;
+    }
+
+    setInterval(atualizar, 3000);
+    atualizar();
+
+});
+</script>
+
+</body>
+</html>

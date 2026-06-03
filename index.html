@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salluz Tech | Inovação em Saúde</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+ font-family:'Inter', sans-serif;
+ letter-spacing:-0.3px;
+}
+
+html{scroll-behavior:smooth;}
+
+body{
+ background:#071426;
+ color:#fff;
+ overflow-x:hidden;
+}
+
+/* Luz ambiente */
+body::before{
+ content:"";
+ position:fixed;
+ width:600px;
+ height:600px;
+ background: radial-gradient(circle, rgba(0,180,216,0.15), transparent 70%);
+ top:-100px;
+ right:-100px;
+ z-index:-1;
+}
+
+.container{width:90%;max-width:1200px;margin:auto}
+
+/* REVEAL */
+.reveal{
+ opacity:0;
+ transform:translateY(30px);
+ transition:all 0.8s cubic-bezier(0.22,1,0.36,1);
+}
+.reveal.active{
+ opacity:1;
+ transform:translateY(0);
+}
+
+/* NAVBAR */
+.navbar{
+ position:fixed;
+ width:100%;
+ top:0;
+ padding:20px 0;
+ background:rgba(7,20,38,.7);
+ backdrop-filter:blur(20px);
+ border-bottom:1px solid rgba(255,255,255,0.05);
+ z-index:1000;
+ transition:.3s;
+}
+.navbar.scrolled{
+ background:rgba(7,20,38,.95);
+}
+
+.nav{display:flex;justify-content:space-between;align-items:center}
+
+.logo{font-weight:600;font-size:22px}
+.logo span{color:#00b4d8}
+
+.nav a{
+ color:#cfd8e3;
+ text-decoration:none;
+ margin-left:25px;
+ font-size:14px;
+ transition:all .3s cubic-bezier(0.22,1,0.36,1);
+}
+.nav a:hover{color:#00b4d8}
+
+/* BOTÃO */
+.btn{
+ background:#00b4d8;
+ color:#fff;
+ padding:12px 24px;
+ border-radius:30px;
+ text-decoration:none;
+ font-weight:500;
+ box-shadow:0 10px 30px rgba(0,180,216,0.3);
+ transition:all .3s cubic-bezier(0.22,1,0.36,1);
+}
+.btn:hover{
+ background:#0077b6;
+ transform:scale(1.05);
+ box-shadow:0 15px 40px rgba(0,180,216,0.5);
+}
+
+/* HERO */
+.hero{
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ padding-top:100px;
+}
+
+.hero-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:60px;
+ align-items:center;
+}
+
+.hero h1{
+ font-size:56px;
+ line-height:1.05;
+ letter-spacing:-1px;
+ margin-bottom:20px;
+}
+.hero span{color:#00b4d8}
+
+.hero p{
+ color:#9fb3c8;
+ margin-bottom:30px;
+ font-size:17px;
+ max-width:500px;
+}
+
+/* WATCH */
+.watch{
+ position:relative;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+}
+
+.watch img{
+ width:380px;
+ animation:float 5s ease-in-out infinite;
+ filter:drop-shadow(0 40px 80px rgba(0,180,216,.2));
+}
+
+/* DISPLAY PREMIUM (APARECE NO HOVER) */
+.display{
+ position:absolute;
+ top:50%;
+ left:50%;
+ transform:translate(-50%, -50%) scale(0.95);
+
+ width:170px;
+ padding:20px;
+ border-radius:20px;
+
+ background:rgba(15,23,42,0.55);
+ backdrop-filter:blur(25px);
+ border:1px solid rgba(255,255,255,0.08);
+
+ box-shadow:0 20px 60px rgba(0,0,0,0.4);
+
+ opacity:0;
+ transition:all 0.4s cubic-bezier(0.22,1,0.36,1);
+ pointer-events:none;
+}
+
+.watch:hover .display{
+ opacity:1;
+ transform:translate(-50%, -50%) scale(1);
+}
+
+.metric{
+ margin-bottom:12px;
+}
+
+.metric small{
+ font-size:11px;
+ color:#7f8ea3;
+ display:block;
+ margin-bottom:2px;
+}
+
+.metric span{
+ font-size:18px;
+ font-weight:600;
+}
+
+/* FLOAT */
+@keyframes float{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-20px)}
+}
+
+/* CARDS */
+.cards{
+ margin-top:100px;
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:30px;
+}
+
+.card{
+ background:rgba(255,255,255,.03);
+ padding:40px;
+ border-radius:20px;
+ text-align:center;
+ box-shadow:0 10px 30px rgba(0,0,0,0.25);
+ transition:all .4s cubic-bezier(0.22,1,0.36,1);
+}
+
+.card:hover{
+ transform:translateY(-12px);
+ border:1px solid rgba(0,180,216,0.3);
+ box-shadow:0 20px 50px rgba(0,180,216,0.15);
+}
+
+/* PRODUTOS */
+.products{
+ margin-top:120px;
+ text-align:center;
+}
+
+.prod-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:40px;
+}
+
+.prod{
+ background:rgba(255,255,255,.03);
+ padding:30px;
+ border-radius:20px;
+ display:flex;
+ gap:25px;
+ align-items:center;
+}
+
+.prod img{
+ width:140px;
+ border-radius:15px;
+}
+
+/* RESPONSIVO */
+@media(max-width:900px){
+ .hero-grid{grid-template-columns:1fr;text-align:center}
+ .cards{grid-template-columns:1fr}
+ .prod-grid{grid-template-columns:1fr}
+ .watch img{width:280px}
+}
+
+/* SELECTION */
+::selection{
+ background:#00b4d8;
+ color:#fff;
+}
+.footer{
+ margin-top:120px;
+ padding:40px 0;
+ text-align:center;
+ border-top:1px solid rgba(255,255,255,0.05);
+}
+
+.footer-brand{
+ font-size:18px;
+ font-weight:600;
+ margin-bottom:10px;
+}
+
+.footer-text{
+ font-size:13px;
+ color:#7f8ea3;
+ margin-bottom:10px;
+}
+
+.team{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:10px;
+ margin-top:10px;
+}
+
+.team a{
+ font-size:12px;
+ padding:6px 12px;
+ border-radius:20px;
+ background:rgba(255,255,255,0.05);
+ color:#00b4d8;
+ text-decoration:none;
+ transition:0.3s;
+}
+
+.team a:hover{
+ background:#00b4d8;
+ color:#fff;
+ transform:translateY(-2px);
+}
+
+.footer a{
+ color:#00b4d8;
+ text-decoration:none;
+}
+
+.footer a:hover{
+ color:#fff;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+ <div class="container nav">
+  <div class="logo">SALLUZ <span>TECH</span></div>
+  <div>
+   <a href="desenvolvimento.html">Desenvolvimento</a>
+   <a href="#beneficios">Benefícios</a>
+   <a href="#produtos">Produtos</a>
+   <a href="login.html" class="btn">Login</a>
+  </div>
+ </div>
+</nav>
+
+<section class="hero container">
+ <div class="hero-grid">
+
+  <div class="reveal active">
+   <h1>Garanta o bem-estar<br>em <span>tempo real</span></h1>
+   <p>Monitoramento inteligente com tecnologia avançada para segurança e tranquilidade.</p>
+   <a href="#produtos" class="btn">Explorar soluções</a>
+  </div>
+
+  <div class="watch reveal active">
+   <img src="372134-800-800.webp" loading="lazy">
+
+   <div class="display">
+     <div class="metric">
+       <small>Batimentos</small>
+       <span id="bpm">72 bpm</span>
+     </div>
+
+     <div class="metric">
+       <small>Pressão</small>
+       <span id="pressao">120/80</span>
+     </div>
+
+     <div class="metric">
+       <small>Oxigenação</small>
+       <span id="oxigenio">98%</span>
+     </div>
+   </div>
+
+  </div>
+
+ </div>
+</section>
+
+<section id="beneficios" class="container cards">
+ <div class="card reveal">❤️ Monitoramento contínuo</div>
+ <div class="card reveal">🚨 Alertas inteligentes</div>
+ <div class="card reveal">📍 Localização precisa</div>
+</section>
+
+<section id="produtos" class="container products">
+ <h2>Soluções Integradas</h2>
+
+ <div class="prod-grid">
+  <div class="prod reveal">
+   <img src="Homepage_4-1_updated.webp">
+   <div>
+    <h3>MedBox</h3>
+    <p>Gestão inteligente de medicamentos.</p>
+   </div>
+  </div>
+
+  <div class="prod reveal">
+   <img src="778137.webp">
+   <div>
+    <h3>Home Hub</h3>
+    <p>Monitoramento residencial integrado.</p>
+   </div>
+  </div>
+ </div>
+</section><br>
+
+<section>
+<a href="desenvolvimento.html"><div class="card reveal"> Desenvolvimento </div></a>
+
+</section>
+
+<script>
+// NAVBAR SCROLL
+window.addEventListener("scroll",()=>{
+ document.querySelector(".navbar")
+ .classList.toggle("scrolled",window.scrollY>50)
+})
+
+// DADOS
+function random(min,max){return Math.floor(Math.random()*(max-min)+min)}
+
+const el = {
+ bpm:document.getElementById('bpm'),
+ pressao:document.getElementById('pressao'),
+ oxigenio:document.getElementById('oxigenio')
+}
+
+function update(){
+ el.bpm.innerText = random(65,90)+" bpm"
+ el.pressao.innerText = random(110,130)+"/"+random(70,90)
+ el.oxigenio.innerText = random(95,100)+"%"
+}
+
+// Atualização mais lenta (menos fake)
+setInterval(update,4000)
+
+// REVEAL
+function reveal(){
+ document.querySelectorAll(".reveal").forEach(el=>{
+  if(el.getBoundingClientRect().top < window.innerHeight-100){
+    el.classList.add("active")
+  }
+ })
+}
+window.addEventListener("scroll",reveal)
+reveal()
+</script>
+<footer class="footer">
+  <div class="container">
+
+    <p class="footer-brand">Salluz Tech</p>
+
+    <p class="footer-text">
+      Projeto desenvolvido por:
+    </p>
+
+    <div class="team">
+      <a href="https://www.instagram.com/iago.g.silva_kz?igsh=MWdybHE5cTd1d2ZpaA==" target="_blank">Iago Silva</a>
+      <a href="https://www.instagram.com/foguinhomariano?igsh=N3lrZnN0aTlleWpr" target="_blank">Jose Algusto</a>
+      <a href="https://www.instagram.com/gabrl.marts?igsh=MTdzZnNodzJlNDNmNw==" target="_blank">Gabriel Martins</a>
+      <a href="https://www.instagram.com/hermanoafonso?igsh=ZjZsMWYzYWRveG14" target="_blank">Hermano Afonso</a>
+      <a href="https://www.instagram.com/__andradelf?igsh=YnAyZDF0Zm00Z2t5" target="_blank">Luis Filipe</a>
+      <a href="https://www.instagram.com/cauaalm7?igsh=MWpnbHQzcm5yNnZvOA==" target="_blank">Cauã Almeida</a>
+      <a href="https://www.instagram.com/eu_gabfr?igsh=bXRqMmtvMnY4aGN4" target="_blank">Gabriela Fernandes</a>
+    </div>
+
+    <p class="footer-text" style="margin-top:15px;">
+      Instagram oficial:
+      <a href="https://www.instagram.com/salluztech?igsh=MWdzY3Fsd3JkZXc2Zg==" target="_blank">SALLUZ TECH</a>
+    </p>
+
+  </div>
+</footer>
+</body>
+</html>

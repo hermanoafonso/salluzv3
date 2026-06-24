@@ -37,7 +37,6 @@ body::before{
 }
 
 .container{width:90%;max-width:1200px;margin:auto}
-.containertext{width:90%;max-width:2500px;margin:auto}
 
 /* REVEAL */
 .reveal{
@@ -310,10 +309,11 @@ body::before{
 
 <nav class="navbar">
  <div class="container nav">
-  <a href="index.html"><div class="logo">SALLUZ <span>TECH</span></div></a>
+</a><div class="logo">SALLUZ <span>TECH</span></div>
   <div>
-   <a href="#beneficios">Desenvolvimento</a>
-   <a href="#beneficios">Benefícios</a>
+    <a href="index.html">Início</a>
+   <a href="desenvolvimento.html">Desenvolvimento</a>
+   <a href="index.html" href="#beneficios">Benefícios</a>
    <a href="#produtos">Produtos</a>
    <a href="login.html" class="btn">Login</a>
   </div>
@@ -322,23 +322,14 @@ body::before{
 
 
 
-<section class="containertext cards">
-Sprint 2: Objetivo Geral: Desenvolver um sistema de monitoramento remoto baseado em IoT e IA para assistência à saúde de idosos<br><br>
-Sprint 3: Embora o projeto já esteja bem encaminhado com a coleta e processamento inicial
-de dados, a próxima etapa (sprint) focará na integração com a plataforma ThingS
-peak. <br><br>
-Os próximos passos planejados incluem:<br>
-* Integração ThingSpeak: Centralizar o histórico e os valores em tempo real
-dos sensores em dashboards de fácil leitura para cuidadores e médicos.<br>
-* Análise Preditiva: Implementar o script no MATLAB integrado ao ThingS
-peak para realizar a detecção de anomalias e prever eventos críticos antes que
-ocorram.<br>
-* Segurança e LGPD: Desenvolver protocolos de criptografia para a comunica
-ção Bluetooth e assegurar que o tratamento de dados sensíveis siga rigorosa
-mente a Lei Geral de Proteção de Dados.<br>
-* Otimização Energética: Investigar técnicas para prolongar a autonomia da
-bateria da pulseira inteligente, visando o uso contínuo por longos períodos.
+<section id="beneficios" class="container cards">
+ <div class="card reveal">Sprint 2: Objetivo Geral: Desenvolver um sistema de monitoramento remoto baseado em IoT e IA para assistência à saúde de idosos</div>
+ <div class="card reveal">Sprint 3: Embora o projeto já esteja bem encaminhado com a coleta e processamento inicial de dados, a próxima etapa (sprint) focará na integração com a plataforma ThingS peak.</div>
+ <div class="card reveal">Sprint 4: Integração da Assistente de Inteligencia Artificial</div>
 </section>
+<br>
+
+
 
 <script>
 // NAVBAR SCROLL
@@ -401,6 +392,10 @@ reveal()
     </p>
 
   </div>
+  <script 
+ async 
+ src="https://app.gptmaker.ai/widget/3F5202BB469A73F9EDFBFEFB66096B00/float.js">
+</script>
 </footer>
 </body>
 </html>

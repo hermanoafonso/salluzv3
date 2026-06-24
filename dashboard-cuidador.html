@@ -8,6 +8,36 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 <style>
+.navbar{
+ position:top;
+ width:100%;
+ top:0;
+ padding:20px 0;
+ background:rgb(7, 20, 38);
+ backdrop-filter:blur(20px);
+ z-index:1000;
+ transition:.3s;
+}
+.navbar.scrolled{
+ background:rgba(7,20,38,.95);
+}
+
+.nav{display:flex;justify-content:space-between;align-items:center}
+
+
+.logo{font-weight:600;font-size:22px}
+.logo span{color:#00b4d8}
+
+
+.nav a{
+ color:#cfd8e3;
+ text-decoration:none;
+ margin-left:25px;
+ font-size:14px;
+ transition:all .3s cubic-bezier(0.22,1,0.36,1);
+}
+.nav a:hover{color:#00b4d8}
+
 body {
     margin: 0;
     font-family: 'Segoe UI', sans-serif;
@@ -16,7 +46,7 @@ body {
 
 /* HEADER */
 .header {
-    background: linear-gradient(135deg, #ff914d, #ff5e62);
+    background: rgb(7, 20, 38) ;
     color: white;
     padding: 20px;
     border-bottom-left-radius: 25px;
@@ -32,9 +62,8 @@ body {
 }
 
 /* CONTAINER */
-.container {
-    padding: 20px;
-}
+.container{width:90%;max-width:1200px;margin:auto}
+
 
 /* CARDS */
 .card {
@@ -112,7 +141,16 @@ body {
 </head>
 
 <body>
-
+<nav class="navbar">
+ <div class="container nav">
+  <a href="index.html"><div class="logo">SALLUZ <span>TECH</span></div></a>
+  <div>
+   <a href="desenvolvimento.html">Desenvolvimento</a>
+   <a href="#beneficios">Benefícios</a>
+   <a href="#produtos">Produtos</a>
+  </div>
+ </div>
+</nav>
 <div class="header">
     <h2>Olá, <span id="nome"></span> 👋</h2>
     <p>Seus pacientes de hoje</p>
@@ -188,6 +226,5 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 </script>
-
 </body>
 </html>

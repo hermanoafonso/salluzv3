@@ -19,6 +19,7 @@ body {
 }
 
 /* Container estilo app */
+.container{width:90%;max-width:1200px;margin:auto}
 .app-container {
     background: #fff;
     width: 350px;
@@ -85,8 +86,50 @@ button {
     margin-bottom: 5px;
 }
 
+.navbar{
+ position:fixed;
+ width:100%;
+ top:0;
+ padding:20px 0;
+ background:rgba(7,20,38,.7);
+ backdrop-filter:blur(20px);
+ border-bottom:1px solid rgba(255,255,255,0.05);
+ z-index:1000;
+ transition:.3s;
+}
+.navbar.scrolled{
+ background:rgba(7,20,38,.95);
+}
+
+.nav{display:flex;justify-content:space-between;align-items:center}
+
+.logo{font-weight:600;font-size:22px}
+.logo span{color:#00b4d8}
+
+
+.nav a{
+ color:#cfd8e3;
+ text-decoration:none;
+ margin-left:25px;
+ font-size:14px;
+ transition:all .3s cubic-bezier(0.22,1,0.36,1);
+}
+.nav a:hover{color:#00b4d8}
+
+
 </style>
 </head>
+<nav class="navbar">
+ <div class="container nav">
+  <a href="index.html"><div class="logo">SALLUZ <span>TECH</span></div></a>
+  <div>
+   <a href="desenvolvimento.html">Desenvolvimento</a>
+   <a href="#beneficios">Benefícios</a>
+   <a href="#produtos">Produtos</a>
+   <a href="login.html" class="btn">Login</a>
+  </div>
+ </div>
+</nav>
 
 <body>
 

@@ -36,6 +36,36 @@ body {
     box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
 }
 
+.navbar{
+ position:fixed;
+ width:100%;
+ top:0;
+ padding:20px 0;
+ background:rgba(7,20,38,.7);
+ backdrop-filter:blur(20px);
+ border-bottom:1px solid rgba(255,255,255,0.05);
+ z-index:1000;
+ transition:.3s;
+}
+.navbar.scrolled{
+ background:rgba(7,20,38,.95);
+}
+
+.nav{display:flex;justify-content:space-between;align-items:center}
+
+.logo{font-weight:600;font-size:22px}
+.logo span{color:#00b4d8}
+
+
+.nav a{
+ color:#cfd8e3;
+ text-decoration:none;
+ margin-left:25px;
+ font-size:14px;
+ transition:all .3s cubic-bezier(0.22,1,0.36,1);
+}
+.nav a:hover{color:#00b4d8}
+
 .header-title {
     display: flex;
     gap: 10px;
